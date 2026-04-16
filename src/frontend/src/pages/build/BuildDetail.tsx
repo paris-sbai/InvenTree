@@ -10,7 +10,8 @@ import {
   IconListCheck,
   IconListNumbers,
   IconShoppingCart,
-  IconSitemap
+  IconSitemap,
+  IconTool
 } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
@@ -43,6 +44,7 @@ import InstanceDetail from '../../components/nav/InstanceDetail';
 import { PageDetail } from '../../components/nav/PageDetail';
 import AttachmentPanel from '../../components/panels/AttachmentPanel';
 import NotesPanel from '../../components/panels/NotesPanel';
+import { ShopFloorPanel } from '../../components/shopfloor/ShopFloorPanel';
 import type { PanelType } from '../../components/panels/Panel';
 import { PanelGroup } from '../../components/panels/PanelGroup';
 import ParametersPanel from '../../components/panels/ParametersPanel';
@@ -525,6 +527,19 @@ export default function BuildDetail() {
         hidden: (subassemblyLineData?.count ?? 0) <= 0, // Hide if no sub-assembly items
         content: build.pk ? (
           <BuildOrderTable parentBuildId={build.pk} />
+        ) : (
+          <Skeleton />
+        )
+      },
+      {
+        name: 'shop-floor',
+        label: t`Shop Floor`,
+        icon: <IconTool />,
+        hidden:
+          build.status == buildStatus.COMPLETE ||
+          build.status == buildStatus.CANCELLED,
+        content: build.pk ? (
+          <ShopFloorPanel build={build} refreshBuild={refreshInstance} />
         ) : (
           <Skeleton />
         )
